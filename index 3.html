@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a website goes online</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14284b;--paper:#f3f6fa;--thread:#2f6db5;--leaf:#c9c59a;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:var(--ink) radial-gradient(#5b82bd 2px,transparent 2.5px) 0 0/22px 22px;padding:3rem 1.25rem}
+.wrap{max-width:42rem;margin:auto}
+h1{background:var(--ink);color:var(--white);font-size:clamp(2rem,7vw,3.5rem);line-height:1.1;padding:1rem 1.25rem}
+main{padding:2.5rem 1.25rem}
+h2{margin:2.5rem 0 1rem}
+ol{list-style:none;padding:0}
+li{border-left:3px dotted var(--thread);padding:0 0 .25rem 1.25rem}
+button{font:inherit;font-weight:700;background:none;border:0;color:var(--ink);padding:.6rem 0;cursor:pointer;width:100%;text-align:left}
+button:focus-visible{outline:3px solid var(--thread)}
+button::after{content:" +"}
+button[aria-expanded="true"]::after{content:" −"}
+li p{padding-bottom:.75rem}
+footer{border-top:6px solid var(--leaf);padding:1.5rem 1.25rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>How a website goes online</h1></div></header>
+<main class="wrap">
+<p>A page saved on your computer can only be seen by you. Hosting puts a copy on a server that anyone can visit. Select a step to see what happens.</p>
+<h2>From your laptop to the world</h2>
+<ol>
+<li><button aria-expanded="false">Write the page</button><p hidden>HTML holds the content, CSS sets the look, and JavaScript adds actions like this one.</p></li>
+<li><button aria-expanded="false">Upload the files</button><p hidden>The files go to a hosting service. The main page is usually named index.html.</p></li>
+<li><button aria-expanded="false">Turn on hosting</button><p hidden>The service starts sending your files to anyone who asks for them.</p></li>
+<li><button aria-expanded="false">Share the address</button><p hidden>Your URL tells a browser where to find the page.</p></li>
+</ol>
+</main>
+<footer><div class="wrap">EGCO2130 Introduction to Web Development, hosting lab</div></footer>
+<script>
+document.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));
+    b.nextElementSibling.hidden=open;
+  });
+});
+</script>
+</body>
+</html>
